@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 25px;
+}
+
+/* INPUT */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTONS */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+    background: linear-gradient(135deg, #00c853, #64dd17);
+    color: white;
+}
+
+/* REGISTER BUTTON */
+.register-btn {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* MESSAGE */
+#msg {
+    margin-top: 10px;
+    color: #ffebee;
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">👤</div>
+
+    <h2>User Login</h2>
+
+    <input id="email" placeholder="Enter Email"><br>
+    <input id="password" type="password" placeholder="Enter Password"><br>
+
+    <button class="login-btn" onclick="login()">Login</button>
+    <button class="register-btn" onclick="register()">New User</button>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+
+function login() {
+    fetch('http://localhost:3000/login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            email: email.value,
+            password: password.value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.role==="USER"){
+            localStorage.setItem("user_id", data.user_id);
+            window.location="user.html";
+        } else {
+            msg.innerText="Invalid credentials";
+        }
+    })
+    .catch(()=>{
+        msg.innerText="Server error";
+    });
+}
+
+
+function register() {
+    fetch('http://localhost:3000/register', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            email: email.value,
+            password: password.value
+        })
+    })
+    .then(res=>res.text())
+    .then(data=>{
+        msg.innerText = data;
+    });
+}
+
+</script>
+
+</body>
+</html>

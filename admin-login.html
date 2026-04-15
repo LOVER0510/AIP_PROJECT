@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 25px;
+}
+
+/* INPUT */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ERROR TEXT */
+#msg {
+    margin-top: 10px;
+    color: #ffcccc;
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">🧑‍💼</div>
+
+    <h2>Admin Login</h2>
+
+    <input id="email" placeholder="Enter Email"><br>
+    <input id="password" type="password" placeholder="Enter Password"><br>
+
+    <button onclick="login()">Login</button>
+
+    <p id="msg"></p>
+
+</div>
+
+<script>
+function login() {
+    fetch('http://localhost:3000/login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            email: email.value,
+            password: password.value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.role==="ADMIN"){
+            window.location="admin.html";
+        } else {
+            msg.innerText="Invalid Admin Credentials";
+        }
+    })
+    .catch(()=>{
+        msg.innerText="Server Error";
+    });
+}
+</script>
+
+</body>
+</html>

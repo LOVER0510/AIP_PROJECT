@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Panel</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* INPUT / SELECT */
+input, select {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #00c853, #64dd17);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* RESULT */
+#result {
+    margin-top: 10px;
+}
+
+/* STARS */
+.star {
+    font-size: 22px;
+    cursor: pointer;
+    color: white;
+}
+.selected {
+    color: gold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>📝 Submit Review</h2>
+
+    <!-- PRODUCT DROPDOWN -->
+    <select id="product_id">
+        <option value="">Select Product</option>
+        <option value="1">iPhone 15</option>
+        <option value="2">Samsung Galaxy</option>
+        <option value="3">Dell Laptop</option>
+        <option value="4">Sony Headphones</option>
+        <option value="5">Boat Earbuds</option>
+    </select>
+
+    <!-- REVIEW -->
+    <input id="review_text" placeholder="Write your review">
+
+    <!-- STAR RATING -->
+    <div id="stars">
+        <span class="star" onclick="setRating(1)">⭐</span>
+        <span class="star" onclick="setRating(2)">⭐</span>
+        <span class="star" onclick="setRating(3)">⭐</span>
+        <span class="star" onclick="setRating(4)">⭐</span>
+        <span class="star" onclick="setRating(5)">⭐</span>
+    </div>
+
+    <button onclick="submitReview()">Submit Review</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+let rating = 0;
+
+// ⭐ SET RATING
+function setRating(val) {
+    rating = val;
+
+    let stars = document.querySelectorAll('.star');
+    stars.forEach((s, i) => {
+        if (i < val) s.classList.add('selected');
+        else s.classList.remove('selected');
+    });
+}
+
+
+// 🚀 SUBMIT REVIEW
+function submitReview() {
+
+    const user_id = localStorage.getItem("user_id");
+
+    if (!user_id) {
+        alert("Please login first");
+        window.location.href = "login.html";
+        return;
+    }
+
+    fetch('http://localhost:3000/review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            user_id: user_id,
+            product_id: document.getElementById('product_id').value,
+            review_text: document.getElementById('review_text').value,
+            rating: rating
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById('result').innerText = data;
+    })
+    .catch(() => {
+        alert("Error submitting review");
+    });
+}
+
+</script>
+
+</body>
+</html>

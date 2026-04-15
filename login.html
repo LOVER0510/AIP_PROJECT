@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Role</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    color: white;
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* BUTTONS */
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* USER BUTTON */
+.user-btn {
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+    color: white;
+}
+
+.user-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ADMIN BUTTON */
+.admin-btn {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+}
+
+.admin-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ICON STYLE */
+.icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">🔐</div>
+
+    <h2>Select Role</h2>
+
+    <button class="user-btn" onclick="userLogin()">👤 Login as User</button>
+    <button class="admin-btn" onclick="adminLogin()">🧑‍💼 Login as Admin</button>
+
+</div>
+
+<script>
+function userLogin() {
+    window.location.href = "user-login.html";
+}
+
+function adminLogin() {
+    window.location.href = "admin-login.html";
+}
+</script>
+
+</body>
+</html>
